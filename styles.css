@@ -1,0 +1,225 @@
+:root {
+  --bg-top: #07121f;
+  --bg-bottom: #12324b;
+  --panel: rgba(7, 18, 31, 0.78);
+  --panel-border: rgba(255, 255, 255, 0.1);
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(13, 110, 253, 0.12);
+  --title: #0f172a;
+  --muted: #5c6a7d;
+  --accent: #efb10a;
+  --chip: #eef5ff;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: #f8fafc;
+  background:
+    radial-gradient(circle at top left, rgba(255, 215, 94, 0.18), transparent 30%),
+    radial-gradient(circle at right center, rgba(85, 188, 255, 0.15), transparent 28%),
+    linear-gradient(145deg, var(--bg-top), var(--bg-bottom));
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.hero-wrap {
+  min-height: 100vh;
+}
+
+.hero-panel {
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  padding: 2rem;
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow,
+.section-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.18rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.eyebrow {
+  color: #ffd166;
+}
+
+.section-kicker {
+  color: #6b7280;
+}
+
+.info-banner {
+  background: rgba(9, 15, 24, 0.72);
+  color: #e2e8f0;
+  border-radius: 18px;
+}
+
+.api-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.api-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.82rem;
+  color: #f8fafc;
+}
+
+.api-pill-muted {
+  background: rgba(239, 177, 10, 0.15);
+  border-color: rgba(239, 177, 10, 0.3);
+  color: #ffe4a3;
+}
+
+.debug-card {
+  background: var(--card-bg);
+  color: var(--title);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 1.5rem;
+  box-shadow: 0 18px 40px rgba(5, 18, 34, 0.14);
+}
+
+.debug-card-disabled {
+  opacity: 0.82;
+  border-style: dashed;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.card-head h2 {
+  font-size: 1.85rem;
+  margin: 0;
+}
+
+.source-line {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-top: 0.45rem;
+}
+
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+}
+
+.field-chip {
+  background: var(--chip);
+  border: 1px solid rgba(13, 110, 253, 0.12);
+  border-radius: 18px;
+  padding: 0.9rem 1rem;
+}
+
+.field-chip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.field-chip .label {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.field-chip .value {
+  display: block;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.placeholder-box {
+  border: 1px dashed rgba(100, 116, 139, 0.45);
+  background: rgba(226, 232, 240, 0.4);
+  color: #334155;
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  line-height: 1.55;
+}
+
+.copy-field-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #0b3b8c;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.copy-field-btn:hover {
+  background: #bfdbfe;
+  transform: scale(1.05);
+}
+
+.copy-field-btn:active {
+  transform: scale(0.98);
+}
+
+.copy-field-btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.toast-debug {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  background: #111827;
+  color: #f9fafb;
+  padding: 0.85rem 1rem;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.toast-debug.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 767px) {
+  .hero-panel,
+  .debug-card {
+    border-radius: 20px;
+    padding: 1.2rem;
+  }
+
+  .card-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card-head .btn {
+    width: 100%;
+  }
+
+}

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cisneros Airways Debug</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="hero-wrap">
+    <div class="container py-5">
+      <div class="hero-panel shadow-lg">
+        <div class="d-flex flex-column flex-lg-row justify-content-between gap-4 align-items-lg-center">
+          <div>
+            <span class="eyebrow">Debug Playground</span>
+            <h1 class="display-5 fw-bold mb-3">Generador de datos para pruebas</h1>
+            <p class="lead mb-0 text-light-emphasis">
+              Datos aleatorios basados en los campos que aparecen en las vistas actuales.
+              No incluye IDs propios de entidad, pero si claves relacionadas cuando la vista las pide.
+            </p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <button id="generate-all" class="btn btn-warning btn-lg px-4">Generar todo</button>
+            <button id="copy-all" class="btn btn-outline-light btn-lg px-4">Copiar todo</button>
+          </div>
+        </div>
+        <div class="api-strip mt-4">
+          <span class="api-pill">RandomUser</span>
+          <span class="api-pill">FakerAPI</span>
+          <span class="api-pill">REST Countries</span>
+          <span class="api-pill">JSONPlaceholder</span>
+          <span class="api-pill api-pill-muted">Fallback local automatico</span>
+        </div>
+      </div>
+
+      <div class="alert alert-dark border-0 mt-4 info-banner" role="alert">
+        <strong>Alcance:</strong> Aeropuerto, Avion, Vuelo, Pasajero e Instancia de Vuelo.
+        La entidad <strong>Reserva</strong> aparece ya reservada en la interfaz, pero su generacion sigue pendiente porque en el codigo actual no hay todavia una vista/transfer clara para sus campos.
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-12 col-xl-6">
+          <section class="debug-card h-100" data-entity="aeropuerto">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Entidad</p>
+                <h2>Aeropuerto</h2>
+                <p class="source-line output-source mb-0"></p>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary action-generate">Regenerar</button>
+                <button class="btn btn-sm btn-primary action-copy">Copiar</button>
+              </div>
+            </div>
+            <div class="fields-grid output-fields"></div>
+          </section>
+        </div>
+
+        <div class="col-12 col-xl-6">
+          <section class="debug-card h-100" data-entity="avion">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Entidad</p>
+                <h2>Avion</h2>
+                <p class="source-line output-source mb-0"></p>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary action-generate">Regenerar</button>
+                <button class="btn btn-sm btn-primary action-copy">Copiar</button>
+              </div>
+            </div>
+            <div class="fields-grid output-fields"></div>
+          </section>
+        </div>
+
+        <div class="col-12 col-xl-6">
+          <section class="debug-card h-100" data-entity="vuelo">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Entidad</p>
+                <h2>Vuelo</h2>
+                <p class="source-line output-source mb-0"></p>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary action-generate">Regenerar</button>
+                <button class="btn btn-sm btn-primary action-copy">Copiar</button>
+              </div>
+            </div>
+            <div class="fields-grid output-fields"></div>
+          </section>
+        </div>
+
+        <div class="col-12 col-xl-6">
+          <section class="debug-card h-100" data-entity="pasajero">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Entidad</p>
+                <h2>Pasajero</h2>
+                <p class="source-line output-source mb-0"></p>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary action-generate">Regenerar</button>
+                <button class="btn btn-sm btn-primary action-copy">Copiar</button>
+              </div>
+            </div>
+            <div class="fields-grid output-fields"></div>
+          </section>
+        </div>
+
+        <div class="col-12">
+          <section class="debug-card" data-entity="instanciaVuelo">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Entidad</p>
+                <h2>Instancia de Vuelo</h2>
+                <p class="source-line output-source mb-0"></p>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-primary action-generate">Regenerar</button>
+                <button class="btn btn-sm btn-primary action-copy">Copiar</button>
+              </div>
+            </div>
+            <div class="fields-grid output-fields"></div>
+          </section>
+        </div>
+
+        <div class="col-12">
+          <section class="debug-card debug-card-disabled" data-entity="reserva">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Entidad</p>
+                <h2>Reserva</h2>
+                <p class="source-line mb-0">Pendiente de implementacion</p>
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-secondary" type="button" disabled>Regenerar</button>
+                <button class="btn btn-sm btn-secondary" type="button" disabled>Copiar</button>
+              </div>
+            </div>
+            <div class="placeholder-box">
+              <strong>Hueco preparado para Reserva.</strong>
+              En cuanto tengamos definidos sus campos reales en presentacion/negocio, aqui podremos generar sus datos igual que en el resto de entidades.
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-debug">Copiado al portapapeles</div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
