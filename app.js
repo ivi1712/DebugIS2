@@ -257,17 +257,6 @@ function createAirportFromApis(country, fakerAddress, fakerCompany) {
   return payload;
 }
 
-function createPlaneFromApis(fakerCompany) {
-  const localPlane = createPlane();
-  const companyModel = fakerCompany?.name || "";
-
-  return {
-    nombre: `CS${randomDigits(4)}`,
-    modelo: (companyModel ? `${localPlane.modelo} ${companyModel}` : localPlane.modelo).slice(0, 100),
-    capacidad: randInt(90, 320)
-  };
-}
-
 function nextDifferentId(origin) {
   let destination = randInt(1, 30);
   while (destination === origin) {
@@ -378,17 +367,7 @@ async function buildAirportWithApis() {
 }
 
 async function buildPlaneWithApis() {
-  const seed = randomSeed();
-  const [fakerCompanyRes] = await Promise.all([
-    safeFetch("FakerAPI", `${API_ENDPOINTS.fakerCompanies}${seed}`)
-  ]);
-
-  const result = createPlaneFromApis(fakerCompanyRes.data?.data?.[0]);
-  const sources = [];
-  if (fakerCompanyRes.ok) sources.push("FakerAPI");
-  if (sources.length === 0) sources.push("Fallback local");
-
-  return { data: result, sources };
+  return { data: createPlane(), sources: ["Catalogo local"] };
 }
 
 async function buildPassengerWithApis() {
@@ -470,7 +449,7 @@ const API_GENERATORS = {
 function setCardLoading(card, isLoading) {
   const source = card.querySelector(".output-source");
   if (isLoading) {
-    source.textContent = "Generando con APIs publicas...";
+    source.textContent = "Generando datos...";
   }
   card.style.opacity = isLoading ? "0.7" : "1";
 }
